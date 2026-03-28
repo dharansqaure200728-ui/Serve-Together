@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details - Food Distribution Drive</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: radial-gradient(circle, #e8f5e8 0%, #c8e6c9 50%, #a5d6a7 100%);
+            color: #2e7d32;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .event-container {
+            max-width: 700px;
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-left: 5px solid #4caf50;
+            position: relative;
+            animation: fadeIn 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1 {
+            color: #388e3c;
+            text-align: center;
+            font-size: 2.8em;
+            margin-bottom: 30px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .event-details {
+            margin-top: 20px;
+            line-height: 1.8;
+        }
+        .event-details p {
+            margin: 20px 0;
+            font-size: 1.2em;
+            padding-left: 20px;
+            border-left: 3px solid #81c784;
+        }
+        .event-details strong {
+            color: #1b5e20;
+            font-weight: 600;
+        }
+        .back-link {
+            display: block;
+            width: fit-content;
+            margin: 40px auto 0;
+            padding: 15px 30px;
+            background-color: #4caf50;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .back-link:hover {
+            background-color: #388e3c;
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+        .theme-icon {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 4em;
+        }
+        .theme-icon::before {
+            content: '🍲';
+        }
+    </style>
+</head>
+<body>
+    <div class="event-container">
+        <div class="theme-icon"></div>
+        <h1>Food Distribution Drive</h1>
+        <div class="event-details">
+            <p><strong>Date:</strong> October 25, 2023</p>
+            <p><strong>Time:</strong> 11:00 AM - 2:00 PM</p>
+            <p><strong>Location:</strong> Downtown Shelter, New York, NY</p>
+            <p><strong>Organization:</strong> FeedHope NGO</p>
+            <p><strong>Description:</strong> Help us distribute nutritious meals to families in need during our community food drive. Volunteers will assist in packing, sorting, and handing out food packages. This is a rewarding opportunity to directly impact lives and foster community support. No special skills required – just a kind heart! Gloves and refreshments will be provided.</p>
+            <p><strong>Requirements:</strong> Wear comfortable clothing. Bring any reusable bags if available.</p>
+            <p><strong>Contact:</strong> volunteer@feedhopengo.org or call (123) 456-7890</p>
+        </div>
+        <a href="#" class="back-link">Back to Events</a>
+    </div>
+</body>
+</html>

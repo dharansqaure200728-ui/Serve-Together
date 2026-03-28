@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <title>CareConnect – தன்னார்வர் பொருத்தி கண்டுபிடிப்பு</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+    }
+    .hero {
+      position: relative;
+      color: white;
+      padding: 200px 0;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero .carousel {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+    .hero .carousel-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero .carousel-caption {
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 10px;
+      padding: 20px;
+      bottom: 20px;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: bold;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #28a745 0%, #007bff 100%);
+      border: none;
+      border-radius: 10px;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #218838 0%, #0056b3 100%);
+    }
+    .section {
+      padding: 60px 0;
+    }
+    .feature-icon {
+      font-size: 3rem;
+      color: #28a745;
+      margin-bottom: 20px;
+    }
+    .gallery img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .gallery {
+      display: block;
+    }
+    footer {
+      background-color: #343a40;
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+    }
+     #innovation {
+      background: url('https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&auto=format&fit=crop&w=580&q=80') no-repeat center center;
+      background-size: cover;
+      color: white;
+      padding: 80px 0;
+    }
+    #innovation .card {
+      background: rgba(255, 255, 255, 0.9);
+      color: #333;
+    }
+    #mentorship {
+      background: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=2070&q=80') no-repeat center center;
+      background-size: cover;
+      color: white;
+      padding: 80px 0;
+    }
+    #mentorship .card {
+      background: rgba(255, 255, 255, 0.9);
+      color: #333;
+    }
+    .event-card {
+      transition: transform 0.3s;
+    }
+    .event-card:hover {
+      transform: scale(1.05);
+    }
+    .event-img {
+      max-height: 200px;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><i class="fas fa-handshake me-2"></i>CareConnect</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" title="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#how-it-works">இது எப்படி வேலை செய்கிறது</a></li>
+          <li class="nav-item"><a class="nav-link" href="#features">சிறப்புகள்</a></li>
+          <li class="nav-item"><a class="nav-link" href="event.html">நிகழ்வுகள்</a></li>
+          
+          <!-- Language Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              மொழி
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="languageDropdown">
+              <li><a class="dropdown-item" href="tamilpage.html">தமிழ்</a></li>
+              <li><a class="dropdown-item" href="Untitled-1.html">English</a></li>
+            </ul>
+          </li>
+          
+          <!-- NGO Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="ngoDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              என்ஜிஓ போர்டல்
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="ngoDropdown">
+              <li><a class="dropdown-item" href="Untitled-2.html">என்ஜிஓ கணக்கு</a></li>
+              <li><a class="dropdown-item" href="ngolist-1.html">என்ஜிஓ பட்டியல்</a></li>
+            </ul>
+          </li>
+          
+          <!-- Volunteer Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="volunteerDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              தன்னார்வர் போர்டல்
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="volunteerDropdown">
+              <li><a class="dropdown-item" href="volunteer login.html">தன்னார்வர் கணக்கு</a></li>
+              <li><a class="dropdown-item" href="volunteerlist.html">தன்னார்வர் பட்டியல்</a></li>
+            </ul>
+          </li>
+          
+          <!-- Mentorship Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="mentorshipDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+               மென்டார்ஷிப்
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="mentorshipDropdown">
+              <li><a class="dropdown-item" href="men login.html">மென்டார்ஷிப் கணக்கு</a></li>
+              <li><a class="dropdown-item" href="mentor list.html">மென்டார்ஷிப் பட்டியல்</a></li>
+            </ul>
+          </li>
+          
+          <!-- Report Problem Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="reportDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              சிக்கலைப் புகாரளி
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="reportDropdown">
+              <li><a class="dropdown-item" href="volunteer login.html">பயனர் கணக்கு</a></li>
+              <li><a class="dropdown-item" href="report problem.html">புகார்ப்பட்டியல்</a></li>
+            </ul>
+          </li>
+          
+          <!-- Innovation Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="innovationDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+             புதுமை மையம்
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="innovationDropdown">
+              <li><a class="dropdown-item" href="innovator list.html">புதுமைஞர்கள் கணக்கு</a></li>
+              <li><a class="dropdown-item" href="innovator list.html">புதுமைஞர்கள் பட்டியல்</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section with Slider -->
+  <section class="hero">
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" class="d-block w-100" alt="மரம் நடுதல் இயக்கம்">
+        </div>
+        <div class="carousel-item">
+          <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=80" class="d-block w-100" alt="உணவு விநியோகம்">
+        </div>
+        <div class="carousel-item">
+          <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+               class="d-block w-100" alt="AI மற்றும் சமூக ஆதரவு">
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">முந்தைய</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">அடுத்து</span>
+      </button>
+    </div>
+    <div class="container position-relative">
+      <div class="carousel-caption d-none d-md-block">
+        <h1>கேர்கானெக்ட் வரவேற்கிறோம்</h1>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section id="how-it-works" class="section bg-light">
+    <div class="container">
+      <h2 class="text-center mb-5">இது எப்படி வேலை செய்கிறது</h2>
+      <div class="row">
+        <div class="col-md-4 text-center">
+          <i class="fas fa-bullhorn feature-icon"></i>
+          <h4>என்ஜிஓக்கள் நிகழ்வுகளை இடுகின்றன</h4>
+          <p>மரம் நடுதல், கற்பித்தல் அல்லது உணவு விநியோகம் போன்ற தன்னார்வ வாய்ப்புகளை உருவாக்கி பகிர்ந்து கொள்ளுங்கள்.</p>
+        </div>
+        <div class="col-md-4 text-center">
+          <i class="fas fa-search feature-icon"></i>
+          <h4>தன்னார்வர்கள் கண்டுபிடிக்கின்றனர்</h4>
+          <p>ஆர்வங்கள் (எ.கா., சூழல், கல்வி) மற்றும் இடத்தின் அடிப்படையில் உள்ளூர்நிகழ்வுகளை உலாவுக.</p>
+        </div>
+        <div class="col-md-4 text-center">
+          <i class="fas fa-handshake feature-icon"></i>
+          <h4>பொருத்தம் பெறுங்கள்</h4>
+          <p>எங்கள் தளம் தாக்கமான சமூக வேலைகளுக்கு உங்களை உடனடியாக இணைக்கிறது.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="section">
+    <div class="container">
+      <h2 class="text-center mb-5">கேர்கானெக்ட்டை ஏன் தேர்வு செய்ய வேண்டும்?</h2>
+      <div class="row">
+        <div class="col-md-6">
+          <h5><i class="fas fa-map-marker-alt text-primary me-2"></i>இட அடிப்படையிலான பொருத்தம்</h5>
+          <p>திறமையான, உள்ளூர்தாக்கத்திற்கு உங்களுக்கு அருகில் தன்னார்வர்கள் அல்லது நிகழ்வுகளைக் கண்டறியுங்கள்.</p>
+        </div>
+        <div class="col-md-6">
+          <h5><i class="fas fa-heart text-primary me-2"></i>ஆர்வ பொருத்தம்</h5>
+          <p>சூழல், கல்வி அல்லது உதவி வேலை போன்ற ஆர்வங்களின் அடிப்படையில் பொருத்தம்.</p>
+        </div>
+        <div class="col-md-6">
+          <h5><i class="fas fa-calendar-alt text-primary me-2"></i>எளிதான நிகழ்வு இடுதல்</h5>
+          <p>என்ஜிஓக்கள் தேதி, நேரம் மற்றும் தேவைகள் போன்ற விவரங்களுடன் விரைவாக நிகழ்வுகளை இடலாம்.</p>
+        </div>
+        <div class="col-md-6">
+          <h5><i class="fas fa-users text-primary me-2"></i>சமூக கட்டுமானம்</h5>
+          <p>நிலையான மாற்றத்திற்கு என்ஜிஓக்கள் மற்றும் தன்னார்வர்களிடையே இணைப்புகளை வளர்ச்சியடையச் செய்யுங்கள்.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events Section -->
+<section id="events" class="section bg-light py-5">
+    <div class="container-fluid">
+      <h2 class="text-center mb-5">வரவிருக்கும் நிகழ்வுகள்</h2>
+      
+      <div class="row justify-content-center">
+        <div class="col-md-4">
+          <div class="card event-card">
+            <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=2070&q=80"
+                 alt="நிகழ்வு 1" class="card-img-top event-img">
+            <div class="card-body">
+              <h5 class="card-title">மரம் நடுதல் இயக்கம்</h5>
+              <p class="card-text">சூழல் செயலுக்கு ஒரு நாள் எங்களுடன் இணையுங்கள். தேதி: அக் 15, 2023.</p>
+              <a href="fn1.html" class="btn btn-primary">விவரங்களைப் பார்</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4">
+          <div class="card event-card">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=2070&q=80"
+                 alt="நிகழ்வு 2" class="card-img-top event-img">
+            <div class="card-body">
+              <h5 class="card-title">கற்பித்தல் பட்டறை</h5>
+              <p class="card-text">பின்தங்கிய குழந்தைகளுக்கு கல்வி அளிக்க உதவுங்கள். தேதி: அக் 20, 2023.</p>
+              <a href="teaching drive.html" class="btn btn-primary">விவரங்களைப் பார்</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4">
+          <div class="card event-card">
+            <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=80"
+                 alt="நிகழ்வு 3" class="card-img-top event-img">
+            <div class="card-body">
+              <h5 class="card-title">உணவு விநியோகம்</h5>
+              <p class="card-text">தேவையுள்ளவர்களுக்கு உணவை விநியோகிக்க உதவுங்கள். தேதி: அக் 25, 2023.</p>
+              <a href="food distribution.html" class="btn btn-primary">விவரங்களைப் பார்</a>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+      <div class="text-center mt-5">
+        <a href="events.html" class="btn btn-primary btn-lg">அனைத்து நிகழ்வுகளையும் பார்</a>
+      </div>
+    </div>
+  </section>
+  <!-- Community Problem Reporting Section -->
+  <section id="problem-reporting" class="section">
+    <div class="container">
+      <h2 class="text-center mb-5">சமூக சிக்கல்களைப் புகாரளி</h2>
+      <p class="text-center mb-4">குடிமக்கள் மற்றும் என்ஜிஓக்கள் கழிவு நிர்வாகம், சாலை சிக்கல்கள், பொது ஆரோக்கியம், மூத்த கவனிப்பு அல்லது சூழல் சவால்கள் போன்ற உண்மையான சமூக சிக்கல்களைப் புகாரளிக்கலாம்.</p>
+      <div class="row justify-content-center">
+        <div class="col-md-6">
+          <form>
+            <div class="mb-3">
+              <label for="problemType" class="form-label">சிக்கல் வகை</label>
+              <select class="form-select" id="problemType">
+                <option selected>வகையைத் தேர்ந்தெடுக்கவும்</option>
+                <option value="1">கழிவு நிர்வாகம்</option>
+                <option value="2">சாலை சிக்கல்கள்</option>
+                <option value="3">பொது ஆரோக்கியம்</option>
+                <option value="4">மூத்த கவனிப்பு</option>
+                <option value="5">சூழல் சவால்கள்</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="problemDescription" class="form-label">சிக்கல் விளக்கம்</label>
+              <textarea class="form-control" id="problemDescription" rows="4" placeholder="சிக்கலை விவரமாக விவரிக்கவும்"></textarea>
+            </div>
+            <div class="mb-3">
+              <label for="location" class="form-label">இடம்</label>
+              <input type="text" class="form-control" id="location" placeholder="சிக்கல் நடைபெறும் இடம்">
+            </div>
+            <button type="submit" class="btn btn-primary w-100">புகாரை அனுப்பு</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Innovation Section -->
+  <section id="innovation" class="section">
+    <div class="container">
+      <h2 class="text-center mb-5">புதுமை மையம்</h2>
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">AI-ஆல் இயக்கப்படும் தன்னார்வர் பொருத்தம்</h5>
+              <p class="card-text">தன்னார்வர்களுக்கும் நிகழ்வுகளுக்கும் இடையே சிறந்த பொருத்தத்தைக் கண்டறிய AI அல்காரிதமைப் பயன்படுத்துகிறோம்.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">தரவு-இயக்கப்பட்ட தாக்கம்</h5>
+              <p class="card-text">எங்கள் தளம் தன்னார்வத் தாக்கத்தை அளவிடவும், பகிரவும் மற்றும் மேம்படுத்தவும் தரவு பகுப்பாய்வைப் பயன்படுத்துகிறது.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">நிலைத்தன்மை கண்காணிப்பு</h5>
+              <p class="card-text">சமூக திட்டங்களின் நிலைத்தன்மை மற்றும் தாக்கத்தைக் கண்காணிக்க நிலைத்தன்மை கண்காணிப்பு அமைப்பைக் கொண்டுள்ளோம்.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mentorship Section -->
+  <section id="mentorship" class="section">
+    <div class="container">
+      <h2 class="text-center mb-5">மென்டார்ஷிப்</h2>
+      <div class="row">
+        <div class="col-md-6 offset-md-3">
+          <div class="card">
+            <div class="card-body text-center">
+              <i class="fas fa-user-graduate feature-icon"></i>
+              <h5 class="card-title">மென்டர்களைக் கண்டறியுங்கள்</h5>
+              <p class="card-text">உங்கள் துறையில் அனுபவம் வாய்ந்த மென்டர்களைக் கண்டறிந்து உங்கள் தொழில் மற்றும் தன்னார்வப் பயணத்தை மேம்படுத்துங்கள்.</p>
+              <a href="mentor list.html" class="btn btn-primary">மென்டர்களைப் பார்</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="section bg-light">
+    <div class="container">
+      <h2 class="text-center mb-5">கேலரி</h2>
+      <div class="row">
+        <div class="col-md-4 gallery">
+          <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=2070&q=80" alt="Gallery 1">
+        </div>
+        <div class="col-md-4 gallery">
+          <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=80" alt="Gallery 2">
+        </div>
+        <div class="col-md-4 gallery">
+          <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80" alt="Gallery 3">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2023 CareConnect. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

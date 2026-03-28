@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Volunteer Portal - Login & Sign-Up</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1559027615-cd4628902d4a?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-content {
+      border-radius: 15px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      background: rgba(255, 255, 255, 0.95);
+      color: #333;
+      overflow: hidden;
+    }
+    .modal-header {
+      background: linear-gradient(135deg, #28a745 0%, #007bff 100%);
+      color: white;
+      border-bottom: none;
+    }
+    .avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #28a745;
+    }
+    .form-control {
+      border-radius: 10px;
+      border: 1px solid #ddd;
+    }
+    .form-control:focus {
+      border-color: #28a745;
+      box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #28a745 0%, #007bff 100%);
+      border: none;
+      border-radius: 10px;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #218838 0%, #0056b3 100%);
+    }
+    .input-group-text {
+      background: #f8f9fa;
+      border: 1px solid #ddd;
+      border-radius: 10px 0 0 10px;
+    }
+    .gallery img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .gallery {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="text-center mb-4">
+          <h1 class="display-4 fw-bold">Join to our Society </h1>
+          <p class="lead">Login or sign up to access your Volunteer account</p>
+          <div class="d-flex justify-content-center gap-3 mt-3">
+            <button type="button" class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#loginModal">
+              <i class="fas fa-sign-in-alt me-2"></i>Login
+            </button>
+            <button type="button" class="btn btn-secondary btn-lg" data-bs-toggle="modal" data-bs-target="#signupModal">
+              <i class="fas fa-user-plus me-2"></i>Sign Up
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="loginModalLabel">
+            <i class="fas fa-user-circle me-2"></i>Login to Your Account
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="text-center mb-3">
+                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&auto=format&fit=crop&w=580&q=80" alt="Avatar" class="avatar">
+              </div>
+              <form id="loginForm" action="/action_page.php" method="post">
+                <div class="mb-3">
+                  <label for="username" class="form-label"><i class="fas fa-user me-2"></i>Username</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-user"></i></span>
+                    <input type="text" class="form-control" id="username" name="uname" placeholder="Enter your username" required>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label for="password" class="form-label"><i class="fas fa-lock me-2"></i>Password</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                    <input type="password" class="form-control" id="password" name="psw" placeholder="Enter your password" required>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label for="phone" class="form-label"><i class="fas fa-phone me-2"></i>Phone Number (Optional)</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                    <input type="tel" class="form-control" id="phone" name="phone" placeholder="Enter your phone number">
+                  </div>
+                </div>
+                <div class="mb-3 form-check">
+                  <input type="checkbox" class="form-check-input" id="remember" name="remember">
+                  <label class="form-check-label" for="remember">Remember me</label>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">
+                  <i class="fas fa-sign-in-alt me-2"></i>Login
+                </button>
+              </form>
+            </div>
+            <div class="col-md-6 d-none d-md-block">
+              <div class="gallery">
+                <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Community Service">
+                <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Volunteering">
+                <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Aid Work">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer justify-content-between">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="fas fa-times me-2"></i>Cancel
+          </button>
+          <a href="#" class="text-decoration-none text-primary">
+            <i class="fas fa-key me-2"></i>Forgot password?
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sign-Up Modal -->
+  <div class="modal fade" id="signupModal" tabindex="-1" aria-labelledby="signupModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="signupModalLabel">
+            <i class="fas fa-user-plus me-2"></i>Create Your Account
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="text-center mb-3">
+                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&auto=format&fit=crop&w=580&q=80" alt="Avatar" class="avatar">
+              </div>
+              <form id="signupForm" action="/signup_action.php" method="post">
+                <div class="mb-3">
+                  <label for="fullname" class="form-label"><i class="fas fa-id-card me-2"></i>Full Name</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-id-card"></i></span>
+                    <input type="text" class="form-control" id="fullname" name="fullname" placeholder="Enter your full name" required>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label for="email" class="form-label"><i class="fas fa-envelope me-2"></i>Email</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                    <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email" required>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label for="phone" class="form-label"><i class="fas fa-phone me-2"></i>Phone Number</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                    <input type="tel" class="form-control" id="phone" name="phone" placeholder="Enter your phone number" required>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label for="location" class="form-label"><i class="fas fa-map-marker-alt me-2"></i>Location</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-map-marker-alt"></i></span>
+                    <input type="text" class="form-control" id="location" name="location" placeholder="Enter your city or address" required>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label for="username" class="form-label"><i class="fas fa-user me-2"></i>Username</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-user"></i></span>
+                    <input type="text" class="form-control" id="username" name="uname" placeholder="Choose a username" required>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label for="password" class="form-label"><i class="fas fa-lock me-2"></i>Password</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                    <input type="password" class="form-control" id="password" name="psw" placeholder="Create a password" required>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label for="confirmPassword" class="form-label"><i class="fas fa-lock me-2"></i>Confirm Password</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                    <input type="password" class="form-control" id="confirmPassword" name="confirmPsw" placeholder="Confirm your password" required>
+                  </div>
+                </div>
+                <div class="mb-3 form-check">
+                  <input type="checkbox" class="form-check-input" id="agree" name="agree" required>
+                  <label class="form-check-label" for="agree">I agree to the terms and conditions</label>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">
+                  <i class="fas fa-user-plus me-2"></i>Sign Up
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer justify-content-between">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="fas fa-times me-2"></i>Cancel
+          </button>
+          <a href="#" class="text-decoration-none text-primary">
+            <i class="fas fa-sign-in-alt me-2"></i>Already have an account? Login
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script>
+    // Login form validation
+    document.getElementById('loginForm').addEventListener('submit', function(event) {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      
+      if (username === '' || password === '') {
+        alert('Please fill in username and password.');
+        event.preventDefault();
+      } else if (password.length < 6) {
+        alert('Password must be at least 6 characters long.');
+        event.preventDefault();
+      } else if (phone && !/^\d{10,15}$/.test(phone.replace(/\D/g, ''))) {
+        alert('Please enter a valid phone number (10-15 digits).');
+        event.preventDefault();
+      }
+    });
+
+    // Sign-up form validation
+    document.getElementById('signupForm').addEventListener('submit', function(event) {
+      const fullname = document.getElementById('fullname').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const location = document.getElementById('location').value.trim();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const agree = document.getElementById('agree').checked;
+      
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      
+      if (fullname === '' || email === '' || phone === '' || location === '' || username === '' || password === '' || confirmPassword === '') {
+        alert('Please fill in all fields.');
+        event.preventDefault();
+      } else if (!emailRegex.test(email)) {
+        alert('Please enter a valid email address.');
+        event.preventDefault();
+      } else if (!/^\d{10,15}$/.test(phone.replace(/\D/g, ''))) {
+        alert('Please enter a valid phone number (10-15 digits).');
+        event.preventDefault();
+      } else if (password.length < 6) {
+        alert('Password must be at least 6 characters long.');
+        event.preventDefault();
+      } else if (password !== confirmPassword) {
+        alert('Passwords do not match.');
+        event.preventDefault();
+      } else if (!agree) {
+        alert('You must agree to the terms and conditions.');
+        event.preventDefault();
+      }
+    });
+
+    // Toggle gallery on modal open
+    document.querySelectorAll('[data-bs-toggle="modal"]').forEach(button => {
+      button.addEventListener('click', function() {
+        setTimeout(() => {
+          document.querySelector('.gallery').style.display = 'block';
+        }, 500);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Volunteer Registration</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.12.15/dist/sweetalert2.all.min.js"></script>
+
+    <style>
+        /* --- CHARITY THEME STYLING --- */
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Matching background from events page */
+            background: url('https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=2070&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        .overlay {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.6) 100%);
+            min-height: 100vh;
+            padding: 80px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Glassmorphism Card */
+        .form-container {
+            max-width: 500px;
+            margin: auto;
+            padding: 40px;
+            /* Frosted Glass Effect */
+            background: rgba(255, 255, 255, 0.1);
+            -webkit-backdrop-filter: blur(15px);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        h4 {
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            text-align: center;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Form Controls Styling */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: 500;
+            color: #e0e0e0;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .form-control {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 10px;
+            padding: 12px 15px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(46, 204, 113, 0.2);
+            outline: none;
+        }
+
+        textarea.form-control {
+            resize: none;
+            height: 100px;
+        }
+
+        /* Custom Checkboxes */
+        .form-check {
+            margin-bottom: 15px;
+        }
+
+        .form-check-input {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            cursor: pointer;
+            background-color: rgba(255,255,255,0.3);
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+
+        .form-check-input:checked {
+            background-color: #2ecc71;
+            border-color: #2ecc71;
+        }
+
+        .form-check-label {
+            font-size: 0.9rem;
+            color: #ddd;
+            margin-left: 8px;
+            cursor: pointer;
+        }
+
+        /* Submit Button (Green Gradient) */
+        .btn-primary {
+            background: linear-gradient(45deg, #2ecc71, #27ae60);
+            border: none;
+            border-radius: 50px;
+            padding: 14px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            width: 100%;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(45deg, #27ae60, #2ecc71);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(46, 204, 113, 0.6);
+            color: white;
+        }
+        
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        /* Fix select arrow color */
+        select.form-control {
+            color: #495057;
+        }
+    </style>
+  </head>
+  <body>
+    <div class="overlay">
+      <div class="container">
+        <div class="form-container">
+          <h4>Volunteer Registration</h4>
+          <form id="submit-to-google-sheet">
+            
+            <!-- Name -->
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input class="form-control" type="text" name="name" id="name" placeholder="Enter your full name" required />
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input class="form-control" type="email" name="email" id="email" placeholder="name@example.com" required />
+            </div>
+
+            <!-- Contact -->
+            <div class="form-group">
+              <label for="contact_number">Contact Number</label>
+              <input class="form-control" type="text" name="contact_number" id="contact_number" placeholder="+1 234 567 890" required />
+            </div>
+
+            <!-- Gender -->
+            <div class="form-group">
+              <label for="gender">Gender</label>
+              <select class="form-control" name="gender" id="gender" required>
+                <option value="" disabled selected hidden>Select Gender</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <!-- Message -->
+            <div class="form-group">
+              <label for="message">Why do you want to volunteer?</label>
+              <textarea class="form-control" name="message" id="message" placeholder="Share your motivation..." required></textarea>
+            </div>
+
+            <!-- Checkboxes -->
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="age" />
+              <label class="form-check-label" for="age">I am over 18 years old</label>
+            </div>
+            
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="ex" required />
+              <label class="form-check-label" for="ex">I agree to the terms and privacy policy</label>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-primary">
+              Register Now
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+      const scriptURL = "https://script.google.com/macros/s/AKfycbyYn7nTivEd4HaRQkd0z4n4Vz4Qwrgbe15JZ3BvGKgDHpij_nFkFquuVH6xvrDJ1L7Szw/exec";
+      const form = document.forms["submit-to-google-sheet"];
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        
+        // Collect Data
+        var formData = new FormData(form);
+        var ex = document.getElementById("ex").checked;
+        var age = document.getElementById("age").checked;
+
+        // Append Checkbox values
+        if (age) { formData.append("age", "Yes"); } else { formData.append("age", "No"); }
+        if (ex) { formData.append("ex", "Yes"); } else { formData.append("ex", "No"); }
+
+        // Send to Google Sheet
+        fetch(scriptURL, { method: "POST", body: formData })
+          .then((response) => {
+            // Success Alert
+            swal("Welcome!", "You have registered successfully as a volunteer.", "success");
+            form.reset(); // Reset form after submission
+          })
+          .catch((error) => {
+            // Error Alert
+            swal("Oops!", "Something went wrong. Please try again.", "error");
+          });
+      });
+    </script>
+  </body>
+</html>

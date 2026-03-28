@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details - Tree Planting Drive</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: radial-gradient(circle, #e8f5e8 0%, #c8e6c9 50%, #a5d6a7 100%);
+            color: #3a6c22;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .event-container {
+            max-width: 700px;
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-left: 5px solid #4caf7f;
+            position: relative;
+            animation: fadeIn 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1 {
+            color: #3c8e38;
+            text-align: center;
+            font-size: 2.8em;
+            margin-bottom: 30px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .event-details {
+            margin-top: 20px;
+            line-height: 1.8;
+        }
+        .event-details p {
+            margin: 20px 0;
+            font-size: 1.2em;
+            padding-left: 20px;
+            border-left: 3px solid #81c784;
+        }
+        .event-details strong {
+            color: #1b5e20;
+            font-weight: 600;
+        }
+        .back-link {
+            display: block;
+            width: fit-content;
+            margin: 40px auto 0;
+            padding: 15px 30px;
+            background-color: #4caf50;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .back-link:hover {
+            background-color: #388e3c;
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+        .theme-icon {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 4em;
+        }
+        .theme-icon::before {
+            content: '🌳';
+        }
+    </style>
+</head>
+<body>
+    <div class="event-container">
+        <div class="theme-icon"></div>
+        <h1>Tree Planting Drive</h1>
+        <div class="event-details">
+            <p><strong>Date:</strong> October 14, 2023</p>
+            <p><strong>Time:</strong> 9:00 AM - 12:00 PM</p>
+            <p><strong>Location:</strong> Central Park, New York, NY</p>
+            <p><strong>Organization:</strong> Green Earth NGO</p>
+            <p><strong>Description:</strong> Join us for a community tree planting event to help restore our local green spaces. Volunteers will plant native trees, learn about environmental conservation, and enjoy a fun, hands-on activity. No experience required – just bring your enthusiasm and a willingness to get a little dirty! Tools and refreshments will be provided.</p>
+            <p><strong>Requirements:</strong> Wear comfortable clothing and closed-toe shoes. Bring water if you like.</p>
+            <p><strong>Contact:</strong> volunteer@greenearthngo.org or call (123) 456-7890</p>
+        </div>
+        <a href="#" class="back-link">Back to Events</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Mentor Profiles - CareConnect</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts for better typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=2070&q=80') no-repeat center center fixed;
+      background-size: cover;
+      color: #333;
+      min-height: 100vh;
+    }
+    .overlay {
+      background: rgba(255, 255, 255, 0.9);
+      min-height: 100vh;
+      padding: 50px 0;
+    }
+    .mentor-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+      margin-bottom: 30px;
+      cursor: pointer;
+    }
+    .mentor-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+    .mentor-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .mentor-card:hover img {
+      transform: scale(1.05);
+    }
+    .card-body {
+      padding: 20px;
+    }
+    .card-title {
+      color: #333;
+      font-weight: 600;
+    }
+    .card-text {
+      color: #666;
+    }
+    .btn-primary {
+      background: linear-gradient(45deg, #28a745, #20c997);
+      border: none;
+      border-radius: 25px;
+      padding: 10px 20px;
+      transition: background 0.3s ease;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(45deg, #20c997, #28a745);
+    }
+    h1 {
+      font-weight: 700;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      color: #333;
+    }
+    .modal-content {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      border: none;
+    }
+    .modal-header {
+      border-bottom: none;
+      background: linear-gradient(135deg, #28a745 0%, #007bff 100%);
+      color: white;
+      border-radius: 15px 15px 0 0;
+    }
+    .modal-title {
+      font-weight: 600;
+    }
+    .modal-body {
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <div class="container">
+      <h1 class="text-center mb-5">Our Expert Mentors</h1>
+      
+      <div class="row justify-content-center">
+        <!-- Mentor 1 -->
+        <div class="col-md-3">
+          <div class="card mentor-card" data-bs-toggle="modal" data-bs-target="#mentor1Modal">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80" alt="Mentor 1" class="card-img-top">
+            <div class="card-body">
+              <h5 class="card-title">Dr. Emily Carter</h5>
+              <p class="card-text">Environmental Science & Sustainability</p>
+              <button class="btn btn-primary">View Profile</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Mentor 2 -->
+        <div class="col-md-3">
+          <div class="card mentor-card" data-bs-toggle="modal" data-bs-target="#mentor2Modal">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80" alt="Mentor 2" class="card-img-top">
+            <div class="card-body">
+              <h5 class="card-title">Prof. Michael Lee</h5>
+              <p class="card-text">Technology & AI Expert</p>
+              <button class="btn btn-primary">View Profile</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Mentor 3 -->
+        <div class="col-md-3">
+          <div class="card mentor-card" data-bs-toggle="modal" data-bs-target="#mentor3Modal">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600&q=80" alt="Mentor 3" class="card-img-top">
+            <div class="card-body">
+              <h5 class="card-title">Ms. Sarah Johnson</h5>
+              <p class="card-text">Education Specialist</p>
+              <button class="btn btn-primary">View Profile</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Mentor 4 -->
+        <div class="col-md-3">
+          <div class="card mentor-card" data-bs-toggle="modal" data-bs-target="#mentor4Modal">
+            <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=600&q=80" alt="Mentor 4" class="card-img-top">
+            <div class="card-body">
+              <h5 class="card-title">Dr. Alex Rivera</h5>
+              <p class="card-text">Health & Wellness Expert</p>
+              <button class="btn btn-primary">View Profile</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Mentor 5 -->
+        <div class="col-md-3">
+          <div class="card mentor-card" data-bs-toggle="modal" data-bs-target="#mentor5Modal">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="Mentor 5" class="card-img-top">
+            <div class="card-body">
+              <h5 class="card-title">Mr. David Kim</h5>
+              <p class="card-text">Business & Entrepreneurship</p>
+              <button class="btn btn-primary">View Profile</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modals for Mentor Details -->
+  <!-- Mentor 1 Modal -->
+  <div class="modal fade" id="mentor1Modal" tabindex="-1" aria-labelledby="mentor1ModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="mentor1ModalLabel">Dr. Emily Carter</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&q=80" alt="Dr. Emily Carter" class="img-fluid mb-3">
+          <p><strong>Expertise:</strong> Environmental Science</p>
+          <p><strong>Bio:</strong> Dr. Carter has over 15 years of experience in environmental research and sustainability. She has mentored numerous students in developing eco-friendly solutions and has published several papers on climate change.</p>
+          <p><strong>Mentoring Focus:</strong></p>
+          <ul>
+            <li><strong>Sustainable Communities:</strong> Guiding students to design eco-friendly living spaces and community programs.</li>
+            <li><strong>Climate Action Research:</strong> Assisting with research methodologies for climate change mitigation and adaptation.</li>
+          </ul>
+          <p><strong>Contact:</strong> emily.carter@example.com</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary">Connect with Mentor</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mentor 2 Modal -->
+  <div class="modal fade" id="mentor2Modal" tabindex="-1" aria-labelledby="mentor2ModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="mentor2ModalLabel">Prof. Michael Lee</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=800&q=80" alt="Prof. Michael Lee" class="img-fluid mb-3">
+          <p><strong>Expertise:</strong> Technology & AI</p>
+          <p><strong>Bio:</strong> Prof. Lee is a leading expert in AI and machine learning. He has guided startups and students in building innovative tech solutions, with a focus on ethical AI development.</p>
+          <p><strong>Mentoring Focus:</strong></p>
+          <ul>
+            <li><strong>Ethical AI:</strong> Teaching the importance of ethics in AI development and deployment.</li>
+            <li><strong>Tech Innovation:</strong> Helping students turn ideas into viable tech startups and products.</li>
+          </ul>
+          <p><strong>Contact:</strong> michael.lee@example.com</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary">Connect with Mentor</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mentor 3 Modal -->
+  <div class="modal fade" id="mentor3Modal" tabindex="-1" aria-labelledby="mentor3ModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="mentor3ModalLabel">Ms. Sarah Johnson</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=800&q=80" alt="Ms. Sarah Johnson" class="img-fluid mb-3">
+          <p><strong>Expertise:</strong> Education</p>
+          <p><strong>Bio:</strong> Sarah is an educator and community development specialist. She is passionate about improving access to quality education for all.</p>
+          <p><strong>Mentoring Focus:</strong></p>
+          <ul>
+            <li><strong>Community Learning:</strong> Developing programs that bring education directly to underserved communities.</li>
+            <li><strong>EdTech Integration:</strong> Helping educators integrate technology into the classroom effectively.</li>
+          </ul>
+          <p><strong>Contact:</strong> sarah.johnson@example.com</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary">Connect with Mentor</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mentor 4 Modal -->
+  <div class="modal fade" id="mentor4Modal" tabindex="-1" aria-labelledby="mentor4ModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="mentor4ModalLabel">Dr. Alex Rivera</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=800&q=80" alt="Dr. Alex Rivera" class="img-fluid mb-3">
+          <p><strong>Expertise:</strong> Health & Wellness</p>
+          <p><strong>Bio:</strong> Dr. Rivera is a public health expert passionate about mental wellness. He works on initiatives to improve community health outcomes.</p>
+          <p><strong>Mentoring Focus:</strong></p>
+          <ul>
+            <li><strong>Mental Health Advocacy:</strong> Guiding students in creating effective mental health awareness campaigns.</li>
+            <li><strong>Public Health Strategy:</strong> Developing strategies to address public health challenges in urban areas.</li>
+          </ul>
+          <p><strong>Contact:</strong> alex.rivera@example.com</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary">Connect with Mentor</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mentor 5 Modal -->
+  <div class="modal fade" id="mentor5Modal" tabindex="-1" aria-labelledby="mentor5ModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="mentor5ModalLabel">Mr. David Kim</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80" alt="Mr. David Kim" class="img-fluid mb-3">
+          <p><strong>Expertise:</strong> Business</p>
+          <p><strong>Bio:</strong> David is a successful entrepreneur who has built multiple companies. He is dedicated to mentoring the next generation of business leaders.</p>
+          <p><strong>Mentoring Focus:</strong></p>
+          <ul>
+            <li><strong>Startup Growth:</strong> Helping entrepreneurs scale their businesses from idea to market fit.</li>
+            <li><strong>Leadership Development:</strong> Coaching individuals on becoming effective and inspiring leaders.</li>
+          </ul>
+          <p><strong>Contact:</strong> david.kim@example.com</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary">Connect with Mentor</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

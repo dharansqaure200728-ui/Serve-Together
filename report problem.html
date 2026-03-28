@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Community Problems - CareConnect</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts for better typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: url('https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=800&q=80') no-repeat center center fixed;
+      background-size: cover;
+      color: #333;
+      min-height: 100vh;
+    }
+    .overlay {
+      background: rgba(255, 255, 255, 0.9);
+      min-height: 100vh;
+      padding: 50px 0;
+    }
+    .problem-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+      margin-bottom: 30px;
+      cursor: pointer;
+    }
+    .problem-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+    .problem-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .problem-card:hover img {
+      transform: scale(1.05);
+    }
+    .card-body {
+      padding: 20px;
+    }
+    .card-title {
+      color: #333;
+      font-weight: 600;
+    }
+    .card-text {
+      color: #666;
+    }
+    .btn-primary {
+      background: linear-gradient(45deg, #28a745, #20c997);
+      border: none;
+      border-radius: 25px;
+      padding: 10px 20px;
+      transition: background 0.3s ease;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(45deg, #20c997, #28a745);
+    }
+    h1 {
+      font-weight: 700;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      color: #333;
+    }
+    .modal-content {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      border: none;
+    }
+    .modal-header {
+      border-bottom: none;
+      background: linear-gradient(135deg, #28a745 0%, #007bff 100%);
+      color: white;
+      border-radius: 15px 15px 0 0;
+    }
+    .modal-title {
+      font-weight: 600;
+    }
+    .modal-body {
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <div class="container">
+      <h1 class="text-center mb-5">Community Problems</h1>
+      
+      <div class="row justify-content-center">
+        <!-- Problem 1 -->
+        <div class="col-md-3">
+          <div class="card problem-card" data-bs-toggle="modal" data-bs-target="#problem1Modal">
+            <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=800&q=80" alt="Waste Management" class="card-img-top">
+            <div class="card-body">
+              <h5 class="card-title">Waste Management Issues</h5>
+              <p class="card-text">Improper waste disposal affecting local areas.</p>
+              <button class="btn btn-primary">View Details</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Problem 2 -->
+        <div class="col-md-3">
+          <div class="card problem-card" data-bs-toggle="modal" data-bs-target="#problem2Modal">
+            <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=800&q=80" alt="Road & Traffic Issues" class="card-img-top">
+            <div class="card-body">
+              <h5 class="card-title">Road & Traffic Problems</h5>
+              <p class="card-text">Potholes and traffic signals causing safety concerns.</p>
+              <button class="btn btn-primary">View Details</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Problem 3 -->
+        <div class="col-md-3">
+          <div class="card problem-card" data-bs-toggle="modal" data-bs-target="#problem3Modal">
+            <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=800&q=80" alt="Public Health" class="card-img-top">
+            <div class="card-body">
+              <h5 class="card-title">Public Health Concerns</h5>
+              <p class="card-text">Sanitation and hygiene issues in communities.</p>
+              <button class="btn btn-primary">View Details</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Problem 4 -->
+        <div class="col-md-3">
+          <div class="card problem-card" data-bs-toggle="modal" data-bs-target="#problem4Modal">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=2070&q=80" alt="Environmental Challenges" class="card-img-top">
+            <div class="card-body">
+              <h5 class="card-title">Environmental Challenges</h5>
+              <p class="card-text">Pollution and deforestation impacting the environment.</p>
+              <button class="btn btn-primary">View Details</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Problem 5 -->
+        <div class="col-md-3">
+          <div class="card problem-card" data-bs-toggle="modal" data-bs-target="#problem5Modal">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=2070&q=80" alt="Elder Care & Disability Support" class="card-img-top">
+            <div class="card-body">
+              <h5 class="card-title">Elder Care & Disability Support</h5>
+              <p class="card-text">Lack of support for elderly and disabled individuals.</p>
+              <button class="btn btn-primary">View Details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modals for Problem Details -->
+  <!-- Problem 1 Modal -->
+  <div class="modal fade" id="problem1Modal" tabindex="-1" aria-labelledby="problem1ModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="problem1ModalLabel">Waste Management Issues</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=800&q=80" alt="Waste Management" class="img-fluid mb-3">
+          <p><strong>Description:</strong> Improper waste disposal and collection issues are prevalent in many neighborhoods, leading to health hazards and environmental pollution.</p>
+          <p><strong>Location:</strong> Downtown Area, City Center</p>
+          <p><strong>Urgency Level:</strong> High</p>
+          <p><strong>Reported By:</strong> Local Resident</p>
+          <p><strong>Status:</strong> In Review</p>
+          <p><strong>Proposed Solutions:</strong> Implement community recycling programs and increase waste collection frequency.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary">Report Similar Issue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Problem 2 Modal -->
+  <div class="modal fade" id="problem2Modal" tabindex="-1" aria-labelledby="problem2ModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="problem2ModalLabel">Road & Traffic Problems</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=800&q=80" alt="Road & Traffic Issues" class="img-fluid mb-3">
+          <p><strong>Description:</strong> Potholes, broken traffic signals, and poor road conditions are causing accidents and traffic congestion.</p>
+          <p><strong>Location:</strong> Main Street, Suburban Area</p>
+          <p><strong>Urgency Level:</strong> Medium</p>
+          <p><strong>Reported By:</strong> Commuter</p>
+          <p><strong>Status:</strong> Under Investigation</p>
+          <p><strong>Proposed Solutions:</strong> Road repairs and installation of smart traffic lights.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary">Report Similar Issue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Problem 3 Modal -->
+  <div class="modal fade" id="problem3Modal" tabindex="-1" aria-labelledby="problem3ModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="problem3ModalLabel">Public Health Concerns</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=800&q=80" alt="Public Health" class="img-fluid mb-3">
+          <p><strong>Description:</strong> Poor sanitation, hygiene issues, and lack of clean water access are affecting community health.</p>
+          <p><strong>Location:</strong> Rural Village, Outskirts</p>
+          <p><strong>Urgency Level:</strong> High</p>
+          <p><strong>Reported By:</strong> Health Worker</p>
+          <p><strong>Status:</strong> Action Required</p>
+          <p><strong>Proposed Solutions:</strong> Install water purification systems and conduct hygiene awareness campaigns.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary">Report Similar Issue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Problem 4 Modal -->
+  <div class="modal fade" id="problem4Modal" tabindex="-1" aria-labelledby="problem4ModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="problem4ModalLabel">Environmental Challenges</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=2070&q=80" alt="Environmental Challenges" class="img-fluid mb-3">
+          <p><strong>Description:</strong> Pollution, deforestation, and climate change impacts are degrading local environments.</p>
+          <p><strong>Location:</strong> Forest Area, National Park</p>
+          <p><strong>Urgency Level:</strong> Critical</p>
+          <p><strong>Reported By:</strong> Environmental Activist</p>
+          <p><strong>Status:</strong> Ongoing Monitoring</p>
+          <p><strong>Proposed Solutions:</strong> Reforestation projects and pollution control measures.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary">Report Similar Issue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Problem 5 Modal -->
+  <div class="modal fade" id="problem5Modal" tabindex="-1" aria-labelledby="problem5ModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="problem5ModalLabel">Elder Care & Disability Support</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=2070&q=80" alt="Elder Care & Disability Support" class="img-fluid mb-3">
+          <p><strong>Description:</strong> Insufficient support for elderly and disabled individuals, including accessibility and care services.</p>
+          <p><strong>Location:</strong> Urban Neighborhood, Citywide</p>
+          <p><strong>Urgency Level:</strong> Medium</p>
+          <p><strong>Reported By:</strong> Family Member</p>
+          <p><strong>Status:</strong> Planning Phase</p>
+          <p><strong>Proposed Solutions:</strong> Develop community care centers and improve accessibility infrastructure.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary">Report Similar Issue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
